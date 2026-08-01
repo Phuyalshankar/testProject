@@ -1,0 +1,119 @@
+# 🐬 Petrol Pump Backend API Server
+# Run: dolphin run server.dolphin
+
+print("====================================")
+print("  Petrol Pump Dolphin API Server")
+print("====================================")
+
+# ─────────────────────────────────────
+# Sample Data (In-Memory Database)
+# ─────────────────────────────────────
+pumps = [
+    {"id": 1, "name": "Pump A", "fuel": "Petrol", "status": "active", "price": 155.0},
+    {"id": 2, "name": "Pump B", "fuel": "Diesel", "status": "active", "price": 142.0},
+    {"id": 3, "name": "Pump C", "fuel": "Petrol", "status": "idle",   "price": 155.0}
+]
+
+transactions = []
+
+# ─────────────────────────────────────
+# Initialize HTTP Server
+# ─────────────────────────────────────
+server = HTTP.Server()
+
+# ─────────────────────────────────────
+# GET / — API Info
+# ─────────────────────────────────────
+server.get("/", fn(req, res) {
+    res.json({
+        "name": "Petrol Pump API",
+        "version": "1.0",
+        "language": "Dolphin",
+        "endpoints": [
+            "GET  /api/pumps",
+            "GET  /api/transactions",
+            "POST /api/transaction",
+            "GET  /api/health"
+        ]
+    })
+})
+
+# ─────────────────────────────────────
+# GET /api/pumps — सबै Pumps को List
+# ─────────────────────────────────────
+server.get("/api/pumps", fn(req, res) {
+    print("[GET] /api/pumps")
+    res.json({
+        "success": true,
+        "count": 3,
+        "data": pumps
+    })
+})
+
+# ─────────────────────────────────────
+# POST /api/transaction — नयाँ Fuel Sale
+# ─────────────────────────────────────
+server.post("/api/transaction", fn(req, res) {
+    print("[POST] /api/transaction - New Sale")
+    pump_name = req["params"]["pump"]
+    fuel = req["params"]["fuel"]
+    liters = req["params"]["liters"]
+    amount = req["params"]["amount"]
+
+    print("  Pump: " + pump_name)
+    print("  Fuel: " + fuel)
+    print("  Liters: " + liters)
+    print("  Amount: Rs." + amount)
+
+    res.json({
+        "success": true,
+        "message": "Transaction recorded!",
+        "transaction": {
+            "pump": pump_name,
+            "fuel": fuel,
+            "liters": liters,
+            "amount": amount
+        }
+    })
+})
+
+# ─────────────────────────────────────
+# GET /api/transactions — All Transactions
+# ─────────────────────────────────────
+server.get("/api/transactions", fn(req, res) {
+    print("[GET] /api/transactions")
+    res.json({
+        "success": true,
+        "data": transactions
+    })
+})
+
+# ─────────────────────────────────────
+# GET /api/health — Health Check
+# ─────────────────────────────────────
+server.get("/api/health", fn(req, res) {
+    print("[GET] /api/health")
+    res.json({
+        "status": "healthy",
+        "server": "Petrol Pump Dolphin API",
+        "version": "1.0"
+    })
+})
+
+# ─────────────────────────────────────
+# Start Server on Port 8080
+# ─────────────────────────────────────
+server.listen(8080)
+
+print("Server started on http://localhost:8080")
+print("")
+print("Test Commands:")
+print("  curl http://localhost:8080/api/pumps")
+print("  curl http://localhost:8080/api/health")
+print("  curl -X POST http://localhost:8080/api/transaction")
+print("")
+print("Waiting for requests...")
+
+loop {
+    sleep(1000)
+}

@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "jsx": "react",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "baseUrl": "."
+  },
+  "include": [
+    "**/*.js",
+    "**/*.jsx",
+    "node_modules/dolphin-native/src/index.d.ts",
+    "node_modules/dolphin-native/src/store/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules/dolphin-native/node_modules",
+    "dist"
+  ]
+}

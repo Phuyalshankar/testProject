@@ -1,0 +1,14 @@
+{
+  "name": "mui-app",
+  "version": "1.0.0",
+  "description": "Dolphin mobile app — mui-app",
+  "main": "app.jsx",
+  "scripts": {
+    "dev": "dolphin dev",
+    "build": "dolphin build",
+    "build:android": "dolphin android build --hotpatch"
+  },
+  "dependencies": {
+    "dolphin-native": "*"
+  }
+}
